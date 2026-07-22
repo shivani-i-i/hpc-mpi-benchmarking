@@ -1,0 +1,19 @@
+MPI initialized with 16 ranks.
+CMD line: /content/havoqgt/build_dir/src/run_bfs -i /content/havoqgt_graphs/large_np16/g
+Graph Loaded Ready.
+BFS data allocated.  Starting BFS from vertex 0
+Starting vertex = 0
+delegate? = 0
+local_id = 0
+degree = 1
+Level 0: 1
+Level 1: 1
+Level 2: 11368
+Level 3: 548767
+Level 4: 139639
+Level 5: 729
+Level 6: 3
+Visited total = 700508
+BFS Time = 6.14917
+Count BFS = 1
+AVERAGE BFS = 6.14917

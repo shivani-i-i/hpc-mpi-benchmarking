@@ -1,0 +1,59 @@
+Running with these driver parameters:
+  solver ID    = 1
+
+  Laplacian_27pt:
+    (Nx, Ny, Nz) = (200, 200, 200)
+    (Px, Py, Pz) = (2, 2, 2)
+
+=============================================
+Generate Matrix:
+=============================================
+Spatial Operator:
+  wall clock time = 8.624540 seconds
+  wall MFLOPS     = 0.000000
+  cpu clock time  = 1.433270 seconds
+  cpu MFLOPS      = 0.000000
+
+  RHS vector has unit components
+  Initial guess is 0
+=============================================
+IJ Vector Setup:
+=============================================
+RHS and Initial Guess:
+  wall clock time = 0.242489 seconds
+  wall MFLOPS     = 0.000000
+  cpu clock time  = 0.032961 seconds
+  cpu MFLOPS      = 0.000000
+
+=============================================
+Problem 1: AMG Setup Time:
+=============================================
+PCG Setup:
+  wall clock time = 40.295014 seconds
+  wall MFLOPS     = 0.000000
+  cpu clock time  = 8.659439 seconds
+  cpu MFLOPS      = 0.000000
+
+
+FOM_Setup: nnz_AP / Setup Phase Time: 5.796607e+06
+
+=============================================
+Problem 1: AMG-PCG Solve Time:
+=============================================
+PCG Solve:
+  wall clock time = 106.710007 seconds
+  wall MFLOPS     = 0.000000
+  cpu clock time  = 22.370340 seconds
+  cpu MFLOPS      = 0.000000
+
+
+Iterations = 22
+Final Relative Residual Norm = 4.905858e-09
+
+
+FOM_Solve: nnz_AP * Iterations / Solve Phase Time: 4.815514e+07
+
+
+
+Figure of Merit (FOM_1): 3.756551e+07
+

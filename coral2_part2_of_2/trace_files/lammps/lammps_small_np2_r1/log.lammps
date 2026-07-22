@@ -1,0 +1,57 @@
+LAMMPS (29 Aug 2024)
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:98)
+  using 1 OpenMP thread(s) per MPI task
+Lattice spacing in x,y,z = 1.6795962 1.6795962 1.6795962
+Created orthogonal box = (0 0 0) to (47.028693 47.028693 47.028693)
+  1 by 1 by 2 MPI processor grid
+Created 87808 atoms
+  using lattice units in orthogonal box = (0 0 0) to (47.028693 47.028693 47.028693)
+  create_atoms CPU = 0.048 seconds
+Generated 0 of 0 mixed pair_coeff terms from geometric mixing rule
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 2.8
+  ghost atom cutoff = 2.8
+  binsize = 1.4, bins = 34 34 34
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Setting up Verlet run ...
+  Unit style    : lj
+  Current step  : 0
+  Time step     : 0.005
+Per MPI rank memory allocation (min/avg/max) = 21.14 | 21.14 | 21.14 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   1             -6.7733681      0             -5.2733851     -5.3911269    
+       500   0.54461403    -6.0973519      0             -5.2804402     -1.7755391    
+Loop time of 61.8104 on 2 procs for 500 steps with 87808 atoms
+
+Performance: 3494.559 tau/day, 8.089 timesteps/s, 710.301 katom-step/s
+49.4% CPU use with 2 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 39.792     | 39.902     | 40.013     |   1.7 | 64.56
+Neigh   | 12.273     | 12.385     | 12.497     |   3.2 | 20.04
+Comm    | 7.8776     | 7.9297     | 7.9817     |   1.8 | 12.83
+Output  | 0.0023615  | 0.0023989  | 0.0024364  |   0.1 |  0.00
+Modify  | 0.56438    | 0.57168    | 0.57898    |   1.0 |  0.92
+Other   |            | 1.02       |            |       |  1.65
+
+Nlocal:          43904 ave       44043 max       43765 min
+Histogram: 1 0 0 0 0 0 0 0 0 1
+Nghost:        25430.5 ave       25550 max       25311 min
+Histogram: 1 0 0 0 0 0 0 0 0 1
+Neighs:    1.65541e+06 ave 1.65722e+06 max  1.6536e+06 min
+Histogram: 1 0 0 0 0 0 0 0 0 1
+
+Total # of neighbors = 3310823
+Ave neighs/atom = 37.705255
+Neighbor list builds = 58
+Dangerous builds = 0
+Total wall time: 0:01:02

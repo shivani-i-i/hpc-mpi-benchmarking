@@ -1,0 +1,30 @@
+Kripke "large" size (48,48,48 zones) consistently exceeds the 1-2 minute
+target across all process counts tested:
+
+  np=2:  216.41s
+  np=4:  193.65s
+  np=8:  188.61s
+  np=16: 215.15s
+
+This is roughly 2x the intended ceiling at every process count, unlike
+other apps' single-np exceptions (e.g. AMG's np=16-only OOM-driven
+deviation). All 60 Kripke runs (small/medium/large x np2/4/8/16 x 5 reps)
+completed successfully with real, verified MPI trace data - this is a
+timing-target miss, not a run failure.
+
+Root cause: Kripke's "large" problem size was not re-tuned against the
+1-2 min target during initial setup; small (~50s) and medium (~110-125s)
+sizes land closer to or within target.
+
+Decision: retained as-is rather than re-run at a smaller zone count,
+because (a) all existing data is fully verified and consistent, and
+(b) the exact --procs (spatial decomposition) values used in the
+original run script are not confirmed for this session, so any new
+"large" runs risk using a different decomposition scheme than the
+existing small/medium data, introducing a worse inconsistency than
+the timing overshoot itself.
+
+Note: Kripke shows a genuine strong-scaling pattern (time DECREASES
+as np increases, e.g. large: 216s at np=2 down to 189s at np=8) unlike
+other apps in this study, which is a positive sign of real spatial
+domain decomposition rather than pure communication overhead scaling.

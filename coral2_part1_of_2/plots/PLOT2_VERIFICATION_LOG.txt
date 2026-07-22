@@ -1,0 +1,19 @@
+PLOT 2 VERIFICATION LOG — MPI time vs Execution time sanity check
+Generated: 2026-07-17T17:59:05.914844
+Total (app, size, np) combinations checked: 96
+Violations (mpi_time > exec_time): 0
+
+RESULT: PASS — MPI time never exceeds execution time in any of the 96 rows.
+
+Closest margins (smallest exec_time - mpi_time, all still >= 0):
+    app   size  np  exec_time  mpi_time   margin
+havoqgt  small   2      0.892  0.033539 0.858461
+   bdas  small   2      0.934  0.007353 0.926647
+havoqgt  small   8      1.176  0.068807 1.107193
+havoqgt  small   4      1.198  0.063927 1.134073
+nekbone  small   2      1.200  0.008955 1.191045
+havoqgt medium   4      1.352  0.053694 1.298306
+havoqgt medium   2      1.372  0.071559 1.300441
+   bdas  small   4      1.586  0.097680 1.488320
+havoqgt  small  16      1.810  0.088799 1.721201
+havoqgt medium   8      2.132  0.170723 1.961277

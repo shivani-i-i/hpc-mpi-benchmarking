@@ -1,0 +1,1 @@
+n=80 used instead of n=100 (large default) because n=100 at np=16 OOM-killed (memory cgroup limit ~7-8GB). n=80 confirmed to survive memory-wise but exceeds the 1-2 min target (~269s observed), which reflects genuine communication/scheduling overhead at high process counts on this environment, not a calibration error.

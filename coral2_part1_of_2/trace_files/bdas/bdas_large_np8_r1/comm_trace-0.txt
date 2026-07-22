@@ -1,0 +1,3 @@
+func_name,start,end,src,dest,tag,msg_size,duration,unused_event0,unused_event1,unused_event2,unused_event3
+MPI_Allreduce,1784144763921438,1784144764396298,-1,-1,1,800,474860,0,0,0,0
+MPI_Allreduce,1784144767403091,1784144767517601,-1,-1,2,80000,114509,0,0,0,0

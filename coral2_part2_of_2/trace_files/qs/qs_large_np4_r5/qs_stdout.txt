@@ -1,0 +1,103 @@
+MPI Initialized         : MPI_THREAD_FUNNELED
+Copyright (c) 2016
+Lawrence Livermore National Security, LLC
+All Rights Reserved
+Quicksilver Version     : 2023-Aug-18-15:12:10
+Quicksilver Git Hash    : eb68bb8d6fc53de1f65011d4e79ff2ed0dd60f3b
+MPI Version             : 3.1
+Number of MPI ranks     : 4
+Number of OpenMP Threads: 2
+Number of OpenMP CPUs   : 2
+
+Simulation:
+   dt: 1e-08
+   fMax: 0.1
+   inputFile: 
+   energySpectrum: 
+   boundaryCondition: reflect
+   loadBalance: 0
+   cycleTimers: 0
+   debugThreads: 0
+   lx: 100
+   ly: 100
+   lz: 100
+   nParticles: 2000000
+   batchSize: 0
+   nBatches: 10
+   nSteps: 10
+   nx: 10
+   ny: 10
+   nz: 10
+   seed: 1029384756
+   xDom: 2
+   yDom: 2
+   zDom: 1
+   eMax: 20
+   eMin: 1e-09
+   nGroups: 230
+   lowWeightCutoff: 0.001
+   bTally: 1
+   fTally: 1
+   cTally: 1
+   coralBenchmark: 0
+   crossSectionsOut:
+
+Geometry:
+   material: sourceMaterial
+   shape: brick
+   xMax: 100
+   xMin: 0
+   yMax: 100
+   yMin: 0
+   zMax: 100
+   zMin: 0
+
+Material:
+   name: sourceMaterial
+   mass: 1000
+   nIsotopes: 10
+   nReactions: 9
+   sourceRate: 1e+10
+   totalCrossSection: 1
+   absorptionCrossSection: flat
+   fissionCrossSection: flat
+   scatteringCrossSection: flat
+   absorptionCrossSectionRatio: 1
+   fissionCrossSectionRatio: 0.1
+   scatteringCrossSectionRatio: 1
+
+CrossSection:
+   name: flat
+   A: 0
+   B: 0
+   C: 0
+   D: 0
+   E: 1
+   nuBar: 2.4
+Building partition 0
+done building
+Building MC_Domain 0
+Finished initMesh
+cycle           start       source           rr        split       absorb      scatter      fission      produce      collisn       escape       census      num_seg   scalar_flux      cycleInit  cycleTracking  cycleFinalize
+       0            0       200000            0      1800000      2157883      2154770       215307       517093      4527960            0       143903      5347877  2.264082e+08   2.400290e-01   6.834773e+00   8.030000e-04
+       1       143903       200000            0      1655830      2212392      2210932       220342       528634      4643666            0        95633      5434631  2.439107e+08   1.365360e-01   5.541743e+00   6.250000e-04
+       2        95633       200000            0      1704357      2169530      2168212       216609       519950      4554351            0       133801      5372133  2.440904e+08   1.638420e-01   8.009591e+00   1.550000e-04
+       3       133801       200000       161147      1666210      2010612      2009072       200872       482270      4220556            0       109650      4961675  2.446170e+08   1.539060e-01   5.210108e+00   5.090000e-04
+       4       109650       200000       104386      1689883      2066544      2066681       206617       495909      4339842            0       117895      5106934  2.441549e+08   1.611830e-01   6.367013e+00   2.467000e-03
+       5       117895       200000       101326      1681919      2072194      2072785       206886       496595      4351865            0       116003      5120520  2.441977e+08   2.287220e-01   6.503856e+00   1.640000e-04
+       6       116003       200000        97738      1684028      2069602      2071203       206434       495773      4347239            0       122030      5119462  2.442409e+08   1.392670e-01   5.164312e+00   6.750000e-04
+       7       122030       200000       139959      1677916      2028556      2030309       202992       486822      4261857            0       115261      5012240  2.439719e+08   1.715780e-01   7.578832e+00   5.130000e-04
+       8       115261       200000       102828      1684363      2063297      2064494       206380       495251      4334171            0       122370      5105178  2.445426e+08   1.576990e-01   5.182969e+00   1.650000e-04
+       9       122370       200000       140001      1677546      2022627      2019466       201818       484848      4243911            0       120318      5005782  2.438243e+08   1.745140e-01   5.393949e+00   1.812000e-03
+
+Timer                       Cumulative   Cumulative   Cumulative   Cumulative   Cumulative   Cumulative
+Name                            number    microSecs    microSecs    microSecs    microSecs   Efficiency
+                              of calls          min          avg          max       stddev       Rating
+main                                 1    6.353e+07    6.353e+07    6.353e+07    1.775e+03       100.00
+cycleInit                           10    1.687e+06    1.713e+06    1.741e+06    2.166e+04        98.42
+cycleTracking                       10    6.177e+07    6.180e+07    6.183e+07    2.178e+04        99.96
+cycleTracking_Kernel              1361    5.699e+07    5.721e+07    5.740e+07    1.864e+05        99.67
+cycleTracking_MPI                 1487    4.375e+06    4.582e+06    4.796e+06    1.865e+05        95.53
+cycleTracking_Test_Done            136    1.096e+06    1.262e+06    1.451e+06    1.424e+05        86.99
+cycleFinalize                       20    4.718e+03    6.761e+03    9.163e+03    1.865e+03        73.79
+Figure Of Merit              8.344e+05 [Num Segments / Cycle Tracking Time]

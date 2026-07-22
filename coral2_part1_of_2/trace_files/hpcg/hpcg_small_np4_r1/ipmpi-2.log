@@ -1,0 +1,45 @@
+Communication Sum Matrix
+-1			-1			5648			-1			
+-1			-1			-1			-1			
+5648			-1			-1			5688			
+-1			-1			5688			-1			
+Communication Max Matrix
+-1			-1			8			-1			
+-1			-1			-1			-1			
+8			-1			-1			40			
+-1			-1			40			-1			
+Communication Min Matrix
+-1			-1			8			-1			
+-1			-1			-1			-1			
+8			-1			-1			8			
+-1			-1			8			-1			
+P2P Matrix
+-1			-1			9026560			-1			
+-1			-1			360704			-1			
+9026560			360704			-1			9026560			
+-1			-1			9026560			-1			
+
+Count Matrix
+0 0 0 
+0 1 0 
+0 2 706 
+0 3 0 
+1 0 0 
+1 1 0 
+1 2 0 
+1 3 0 
+2 0 706 
+2 1 0 
+2 2 0 
+2 3 707 
+3 0 0 
+3 1 0 
+3 2 707 
+3 3 0 
+
+MPI_Finalize 1
+MPI_Send 7224
+MPI_Irecv 7224
+MPI_Allreduce 706
+MPI_Bcast 1
+MPI_Init 1

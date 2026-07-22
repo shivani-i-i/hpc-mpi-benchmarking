@@ -1,0 +1,90 @@
+LAMMPS (29 Aug 2024)
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:98)
+  using 1 OpenMP thread(s) per MPI task
+units lj
+atom_style atomic
+lattice fcc 0.8442
+Lattice spacing in x,y,z = 1.6795962 1.6795962 1.6795962
+region box block 0 18 0 18 0 18
+create_box 1 box
+Created orthogonal box = (0 0 0) to (30.232731 30.232731 30.232731)
+  2 by 2 by 2 MPI processor grid
+create_atoms 1 box
+Created 23328 atoms
+  using lattice units in orthogonal box = (0 0 0) to (30.232731 30.232731 30.232731)
+  create_atoms CPU = 0.014 seconds
+mass 1 1.0
+pair_style lj/cut 2.5
+pair_coeff 1 1 1.0 1.0 2.5
+velocity all create 1.44 87287
+fix 1 all nve
+thermo 100
+run 2500
+Generated 0 of 0 mixed pair_coeff terms from geometric mixing rule
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 2.8
+  ghost atom cutoff = 2.8
+  binsize = 1.4, bins = 22 22 22
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.674 | 3.674 | 3.674 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   1.44          -6.7733681      0             -4.6134606     -5.0197214    
+       100   0.75984391    -5.7621739      0             -4.6224569      0.19263913   
+       200   0.76044651    -5.763185       0             -4.6225641      0.20605177   
+       300   0.74486802    -5.7398615      0             -4.6226074      0.33820664   
+       400   0.73796914    -5.7291497      0             -4.6222434      0.38682333   
+       500   0.73480596    -5.7240796      0             -4.6219179      0.43948309   
+       600   0.72031688    -5.7017348      0             -4.6213058      0.56648501   
+       700   0.71636588    -5.6958616      0             -4.6213588      0.5896274    
+       800   0.70794101    -5.6826021      0             -4.6207361      0.67193259   
+       900   0.71118948    -5.68753        0             -4.6207915      0.64677688   
+      1000   0.70388413    -5.6762257      0             -4.6204447      0.69839532   
+      1100   0.70102511    -5.6716634      0             -4.6201708      0.72574837   
+      1200   0.69850455    -5.6676026      0             -4.6198906      0.74038564   
+      1300   0.69456645    -5.6616381      0             -4.6198331      0.77625053   
+      1400   0.6993229     -5.6687571      0             -4.6198177      0.74082678   
+      1500   0.69626957    -5.6642158      0             -4.6198562      0.76636631   
+      1600   0.69883304    -5.6681182      0             -4.6199135      0.74205351   
+      1700   0.69889519    -5.6682106      0             -4.6199127      0.74305859   
+      1800   0.6971493     -5.6656481      0             -4.619969       0.7440582    
+      1900   0.6965903     -5.6648681      0             -4.6200274      0.75724949   
+      2000   0.70098978    -5.6712514      0             -4.6198118      0.73115098   
+      2100   0.69531197    -5.6630141      0             -4.6200909      0.75901156   
+      2200   0.69770955    -5.6664714      0             -4.6199519      0.76115655   
+      2300   0.69693191    -5.6652736      0             -4.6199206      0.76587282   
+      2400   0.69738822    -5.6660733      0             -4.6200358      0.75822052   
+      2500   0.69454463    -5.6618878      0             -4.6201155      0.77871721   
+Loop time of 77.2907 on 8 procs for 2500 steps with 23328 atoms
+
+Performance: 13973.218 tau/day, 32.345 timesteps/s, 754.554 katom-step/s
+17.6% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 25.046     | 25.474     | 25.969     |   5.8 | 32.96
+Neigh   | 12.664     | 12.772     | 12.983     |   2.5 | 16.53
+Comm    | 35.061     | 35.536     | 36.01      |   4.9 | 45.98
+Output  | 0.10394    | 0.11015    | 0.11837    |   1.6 |  0.14
+Modify  | 0.15644    | 0.15885    | 0.16343    |   0.5 |  0.21
+Other   |            | 3.239      |            |       |  4.19
+
+Nlocal:           2916 ave        2948 max        2905 min
+Histogram: 5 0 0 1 1 0 0 0 0 1
+Nghost:        4592.62 ave        4622 max        4536 min
+Histogram: 1 0 0 0 0 1 1 3 1 1
+Neighs:         109293 ave      110965 max      107535 min
+Histogram: 2 0 1 0 1 1 0 0 1 2
+
+Total # of neighbors = 874344
+Ave neighs/atom = 37.480453
+Neighbor list builds = 316
+Dangerous builds = 0
+Total wall time: 0:01:17

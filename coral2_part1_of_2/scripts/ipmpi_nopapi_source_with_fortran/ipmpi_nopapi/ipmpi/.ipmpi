@@ -1,0 +1,1 @@
+export LD_PRELOAD=/home/vdeka/programs/utils/modified-ipmpi/ipmpi/lib/libipmpi.so

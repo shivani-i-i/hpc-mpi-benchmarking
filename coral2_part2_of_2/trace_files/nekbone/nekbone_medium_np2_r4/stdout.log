@@ -1,0 +1,25 @@
+ Number of processors:           2
+ REAL    wdsize      :           8
+ INTEGER wdsize      :           4
+ ifmgrid    : F     ifbrick    : T
+
+ Processor Distribution:  npx,npy,npz=           2           1           1
+ Element Distribution: nelx,nely,nelz=          20           6           5
+ Local Element Distribution: mx,my,mz=          10           6           5
+gs_setup: 2530 unique labels shared
+   pairwise times (avg, min, max): 0.000167553 0.000167344 0.000167762
+   crystal router                : 1.70318e-05 1.7002e-05 1.70617e-05
+   all reduce                    : 1.43159e-05 1.43062e-05 1.43257e-05
+   used all_to_all method: allreduce
+
+cg:   0  4.2414E+02
+cg: 101  3.8943E-08  4.1747E-01  6.2347E-01  5.7120E-15
+cg:   0  4.4516E+02
+cg: 101  4.4781E-08  4.1684E-01  6.2912E-01  7.5971E-15
+
+nelt =     300, np =         2, nx1 =      10, elements =       600
+Tot MFlops =   0.0000E+00, MFlops      =   0.0000E+00
+Setup Flop =   4.1700E+09, Solver Flop =   4.5450E+08
+Solve Time =   0.0000E+00
+Avg MFlops =   0.0000E+00
+ Exitting....

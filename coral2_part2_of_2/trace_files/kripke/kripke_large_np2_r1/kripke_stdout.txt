@@ -1,0 +1,140 @@
+
+   _  __       _         _
+  | |/ /      (_)       | |
+  | ' /  _ __  _  _ __  | | __ ___
+  |  <  | '__|| || '_ \ | |/ // _ \ 
+  | . \ | |   | || |_) ||   <|  __/
+  |_|\_\|_|   |_|| .__/ |_|\_\\___|
+                 | |
+                 |_|        Version 1.2.5-dev
+
+LLNL-CODE-775068
+
+Copyright (c) 2014-25, Lawrence Livermore National Security, LLC
+
+Kripke is released under the BSD 3-Clause License, please see the
+LICENSE file for the full license
+
+This work was produced under the auspices of the U.S. Department of
+Energy by Lawrence Livermore National Laboratory under Contract
+DE-AC52-07NA27344.
+
+Author: Adam J. Kunen <kunen1@llnl.gov>
+
+Compilation Options:
+  Architecture:           Sequential
+  Compiler:               /usr/bin/mpicxx
+  Compiler Flags:         "       "
+  Linker Flags:           " "
+  CHAI Enabled:           No
+  CUDA Enabled:           No
+  MPI Enabled:            Yes
+  OpenMP Enabled:         No
+  Caliper Enabled:        No
+
+Input Parameters
+================
+
+  Problem Size:
+    Zones:                 48 x 48 x 48  (110592 total)
+    Groups:                32
+    Legendre Order:        4
+    Quadrature Set:        Dummy S2 with 96 points
+
+  Physical Properties:
+    Total X-Sec:           sigt=[0.100000, 0.000100, 0.100000]
+    Scattering X-Sec:      sigs=[0.050000, 0.000050, 0.050000]
+
+  Solver Options:
+    Number iterations:     5
+
+  MPI Decomposition Options:
+    Total MPI tasks:       2
+    Spatial decomp:        2 x 1 x 1 MPI tasks
+    Block solve method:    Sweep
+
+  Per-Task Options:
+    DirSets/Directions:    8 sets, 12 directions/set
+    GroupSet/Groups:       2 sets, 16 groups/set
+    Zone Sets:             1 x 1 x 1
+    Architecture:          Sequential
+    Data Layout:           DGZ
+
+Generating Problem
+==================
+
+  Decomposition Space:   Procs:      Subdomains (local/global):
+  ---------------------  ----------  --------------------------
+  (P) Energy:            1           2 / 2
+  (Q) Direction:         1           8 / 8
+  (R) Space:             2           1 / 2
+  (Rx,Ry,Rz) R in XYZ:   2x1x1       1x1x1 / 2x1x1
+  (PQR) TOTAL:           2           16 / 32
+
+  Material Volumes=[7.916667e+03, 1.195833e+05, 2.752500e+06]
+
+  Memory breakdown of Field variables:
+  Field Variable            Num Elements    Megabytes
+  --------------            ------------    ---------
+  data/sigs                        15360        0.117
+  dx                                  48        0.000
+  dy                                  48        0.000
+  dz                                  48        0.000
+  ell                               2400        0.018
+  ell_plus                          2400        0.018
+  i_plane                        7077888       54.000
+  j_plane                        7077888       54.000
+  k_plane                        7077888       54.000
+  mixelem_to_fraction             111488        0.851
+  phi                           88473600      675.000
+  phi_out                       88473600      675.000
+  psi                          339738624     2592.000
+  quadrature/w                        96        0.001
+  quadrature/xcos                     96        0.001
+  quadrature/ycos                     96        0.001
+  quadrature/zcos                     96        0.001
+  rhs                          339738624     2592.000
+  sigt_zonal                     3538944       27.000
+  volume                          110592        0.844
+  --------                  ------------    ---------
+  TOTAL                        881439824     6724.852
+
+  Generation Complete!
+
+Steady State Solve
+==================
+
+  iter 0: particle count=3.676552e+07, change=1.000000e+00
+  iter 1: particle count=5.471597e+07, change=3.280660e-01
+  iter 2: particle count=6.354597e+07, change=1.389546e-01
+  iter 3: particle count=6.789026e+07, change=6.398979e-02
+  iter 4: particle count=7.002494e+07, change=3.048454e-02
+  Solver terminated
+
+Timers
+======
+
+  Timer                    Count       Seconds
+  ----------------  ------------  ------------
+  Generate                     1       0.05509
+  LPlusTimes                   5      62.43870
+  LTimes                       5      68.40839
+  Population                   5       3.32497
+  Scattering                   5      51.10017
+  Solve                        1     215.62142
+  Source                       5       0.03313
+  SweepSolver                  5      20.82901
+  SweepSubdomain              80      20.32904
+
+TIMER_NAMES:Generate,LPlusTimes,LTimes,Population,Scattering,Solve,Source,SweepSolver,SweepSubdomain
+TIMER_DATA:0.055091,62.438701,68.408388,3.324972,51.100170,215.621420,0.033134,20.829014,20.329042
+
+Figures of Merit
+================
+
+  Throughput:         7.878128e+06 [unknowns/(second/iteration)]
+  Grind time :        1.269337e-07 [(seconds/iteration)/unknowns]
+  Sweep efficiency :  97.59964 [100.0 * SweepSubdomain time / SweepSolver time]
+  Number of unknowns: 339738624
+
+END

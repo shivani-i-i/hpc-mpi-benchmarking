@@ -1,0 +1,10 @@
+wall_us 25153425
+MPI_Reduce 3 272
+MPI_Wait 3385 2665
+MPI_Allreduce 111 1405104
+MPI_Gather 7 13
+MPI_Waitall 1 396
+MPI_Isend 284 2293
+MPI_Irecv 293 2606
+MPI_Barrier 9 9900
+MPI_Bcast 9 1387
