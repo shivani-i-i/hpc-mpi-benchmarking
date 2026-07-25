@@ -1,4 +1,3 @@
-@'
 # CORAL-2 IPMPI Benchmarking
 
 MPI communication profiling of eight CORAL-2 benchmark applications, built around a custom IPMPI instrumentation wrapper. The wrapper intercepts every MPI call made by every process during a run and records which function was called, how long it took, and how large the message was, producing a detailed picture of how each application actually communicates, not just how fast it runs.
@@ -7,60 +6,83 @@ This project was carried out as part of an HPC research internship, studying how
 
 ## Overview
 
-- Applications profiled: 8 (AMG, BDAS, HavoqGT, HPCG, Kripke, LAMMPS, Nekbone, Quicksilver)
-- Problem sizes: small / medium / large
-- Process counts: 2, 4, 8, 16
-- Repetitions per configuration: 5
-- Total runs: 480
-- Trace format: per-rank MPI call logs (function, timestamp, duration, message size)
+- **Applications profiled:** 8 (AMG, BDAS, HavoqGT, HPCG, Kripke, LAMMPS, Nekbone, Quicksilver)
+- **Problem sizes:** small / medium / large
+- **Process counts:** 2, 4, 8, 16
+- **Repetitions per configuration:** 5
+- **Total runs:** 480
+- **Trace format:** per-rank MPI call logs (function, timestamp, duration, message size)
 
 Each run produces a full set of per-rank trace files, which are aggregated into summary CSVs and visualized in three comparison plots covering all eight applications.
 
 ## Applications
 
-- AMG - Algebraic multigrid solver
-- BDAS - Big Data Analytic Suite (PCA benchmark)
-- HavoqGT - Large-scale graph analytics (breadth-first search)
-- HPCG - High Performance Conjugate Gradients
-- Kripke - Deterministic radiation transport (Sn sweep)
-- LAMMPS - Molecular dynamics
-- Nekbone - Spectral element CFD kernel
-- Quicksilver - Monte Carlo particle transport
+| Application | Description |
+|---|---|
+| AMG | Algebraic multigrid solver |
+| BDAS | Big Data Analytic Suite (PCA benchmark) |
+| HavoqGT | Large-scale graph analytics (breadth-first search) |
+| HPCG | High Performance Conjugate Gradients |
+| Kripke | Deterministic radiation transport (Sn sweep) |
+| LAMMPS | Molecular dynamics |
+| Nekbone | Spectral element CFD kernel |
+| Quicksilver | Monte Carlo particle transport |
 
 ## Repository structure
 
-Raw trace data is split across two top-level folders due to file size limits on a single upload.
+Raw trace data is split across two top-level folders due to file size limits on a single upload — they are kept side by side, not merged.
 
-coral2_part1_of_2/ contains trace_files/ for amg, bdas, havoqgt, and hpcg (60 run folders each), plus extracted_data/ (mpi_summary_wide.csv, mpi_summary_long.csv, plot_summary.csv), plots/ (plot1_execution_time.png, plot2_exec_vs_mpi_time.png, plot3_per_function_breakdown.png, PLOT2_VERIFICATION_LOG.txt), and scripts/ (extract_mpi_summary.py, ipmpi_nopapi_source/, ipmpi_nopapi_source_with_fortran/).
+coral2_part1_of_2/
+trace_files/{amg, bdas, havoqgt, hpcg}/ (60 run folders each)
+extracted_data/
+mpi_summary_wide.csv
+mpi_summary_long.csv
+plot_summary.csv
+plots/
+plot1_execution_time.png
+plot2_exec_vs_mpi_time.png
+plot3_per_function_breakdown.png
+PLOT2_VERIFICATION_LOG.txt
+scripts/
+extract_mpi_summary.py
+ipmpi_nopapi_source/
+ipmpi_nopapi_source_with_fortran/
 
-coral2_part2_of_2/ contains trace_files/ for kripke, lammps, nekbone, and qs (60 run folders each).
+coral2_part2_of_2/
+trace_files/{kripke, lammps, nekbone, qs}/ (60 run folders each)
 
-Together, both trace_files/ directories contain all 480 runs across all 8 applications.
+Together, both `trace_files/` directories contain all 480 runs across all 8 applications.
 
 ## Individual run folder contents
 
-Each run folder is named app_size_npProcessCount_rRepetition, for example amg_large_np16_r1. Inside each folder:
+Each run folder is named `app_size_npProcessCount_rRepetition` — e.g. `amg_large_np16_r1`. Inside each folder:
 
-- comm_trace-rank.txt and .csv - every MPI call made by that rank: function, start/end time, duration, message size, source/destination
-- info-rank.txt - per-rank run metadata
-- ipmpi-rank.log - wrapper log output
-- execution_time.txt - total wall-clock time for the run
-- Application-specific stdout and input files where applicable
+| File | Contents |
+|---|---|
+| `comm_trace-<rank>.txt` / `.csv` | Every MPI call made by that rank: function, start/end time, duration, message size, source/destination |
+| `info-<rank>.txt` | Per-rank run metadata |
+| `ipmpi-<rank>.log` | Wrapper log output |
+| `execution_time.txt` | Total wall-clock time for the run |
+| Application-specific stdout / input files | Where applicable |
 
 ## Extracted data
 
-- mpi_summary_wide.csv - one row per run; MPI function counts/durations as columns (count_MPI_Send, dur_s_MPI_Reduce, etc.)
-- mpi_summary_long.csv - same data reshaped to one row per run per MPI function
-- plot_summary.csv - execution time and total MPI time, averaged across 5 repetitions, per application/size/process-count combination
+| File | Contents |
+|---|---|
+| `mpi_summary_wide.csv` | One row per run; MPI function counts/durations as columns (`count_MPI_Send`, `dur_s_MPI_Reduce`, etc.) |
+| `mpi_summary_long.csv` | Same data reshaped to one row per run per MPI function |
+| `plot_summary.csv` | Execution time and total MPI time, averaged across 5 repetitions, per application/size/process-count combination |
 
-Generated by scripts/extract_mpi_summary.py.
+Generated by `scripts/extract_mpi_summary.py`.
 
 ## Plots
 
-- plot1_execution_time.png - wall-clock execution time vs. process count, grouped by problem size, one row per application
-- plot2_exec_vs_mpi_time.png - execution time and total MPI communication time as two side-by-side bars at every data point, directly comparing communication overhead to total runtime
-- plot3_per_function_breakdown.png - time spent in each individual MPI function (Send, Recv, Reduce, Bcast, Wait, etc.), stacked per application and problem size
-- PLOT2_VERIFICATION_LOG.txt - confirms MPI communication time never exceeds total execution time across all 96 application/size/process-count combinations, since the reverse would be physically impossible and would indicate a data error
+| File | Contents |
+|---|---|
+| `plot1_execution_time.png` | Wall-clock execution time vs. process count, grouped by problem size, one row per application |
+| `plot2_exec_vs_mpi_time.png` | Execution time and total MPI communication time as two side-by-side bars at every data point, directly comparing communication overhead to total runtime |
+| `plot3_per_function_breakdown.png` | Time spent in each individual MPI function (Send, Recv, Reduce, Bcast, Wait, etc.), stacked per application and problem size |
+| `PLOT2_VERIFICATION_LOG.txt` | Confirms MPI communication time never exceeds total execution time across all 96 application/size/process-count combinations, since the reverse would be physically impossible and would indicate a data error |
 
 ## Environment notes
 
@@ -68,9 +90,11 @@ All runs were executed on a machine with 2 physical CPU cores. Process counts ab
 
 ## Known deviations from the 1-2 minute target runtime
 
-- AMG - the large size at np=16 uses a reduced grid instead of the default, which caused an out-of-memory kill at that process count. np=2, 4, and 8 are unaffected.
-- HavoqGT - BFS execution time does not reach the target at any safely-generatable scale. This is expected: breadth-first search is near-linear-time and doesn't scale up in runtime the way iterative solvers do.
-- Kripke - the large size exceeds the target by roughly 2x at every process count. Investigated and intentionally not re-run at a smaller size, to avoid introducing a process-decomposition configuration inconsistent with the already-verified small and medium size data.
+| Application | Deviation |
+|---|---|
+| AMG | The large size at np=16 uses a reduced grid instead of the default, which caused an out-of-memory kill at that process count. np=2, 4, and 8 are unaffected. |
+| HavoqGT | BFS execution time does not reach the target at any safely-generatable scale. This is expected: breadth-first search is near-linear-time and doesn't scale up in runtime the way iterative solvers do. |
+| Kripke | The large size exceeds the target by roughly 2x at every process count. Investigated and intentionally not re-run at a smaller size, to avoid introducing a process-decomposition configuration inconsistent with the already-verified small and medium size data. |
 
 ## Data verification
 
