@@ -1,4 +1,4 @@
-# CORAL-2 IPMPI Benchmarking
+﻿# CORAL-2 IPMPI Benchmarking
 
 MPI communication profiling of eight CORAL-2 benchmark applications, built around a custom IPMPI instrumentation wrapper. The wrapper intercepts every MPI call made by every process during a run and records which function was called, how long it took, and how large the message was, producing a detailed picture of how each application actually communicates, not just how fast it runs.
 
@@ -32,24 +32,26 @@ Each run produces a full set of per-rank trace files, which are aggregated into 
 
 Raw trace data is split across two top-level folders due to file size limits on a single upload — they are kept side by side, not merged.
 
+```
 coral2_part1_of_2/
-trace_files/{amg, bdas, havoqgt, hpcg}/ (60 run folders each)
-extracted_data/
-mpi_summary_wide.csv
-mpi_summary_long.csv
-plot_summary.csv
-plots/
-plot1_execution_time.png
-plot2_exec_vs_mpi_time.png
-plot3_per_function_breakdown.png
-PLOT2_VERIFICATION_LOG.txt
-scripts/
-extract_mpi_summary.py
-ipmpi_nopapi_source/
-ipmpi_nopapi_source_with_fortran/
+  trace_files/{amg, bdas, havoqgt, hpcg}/   (60 run folders each)
+  extracted_data/
+    mpi_summary_wide.csv
+    mpi_summary_long.csv
+    plot_summary.csv
+  plots/
+    plot1_execution_time.png
+    plot2_exec_vs_mpi_time.png
+    plot3_per_function_breakdown.png
+    PLOT2_VERIFICATION_LOG.txt
+  scripts/
+    extract_mpi_summary.py
+    ipmpi_nopapi_source/
+    ipmpi_nopapi_source_with_fortran/
 
 coral2_part2_of_2/
-trace_files/{kripke, lammps, nekbone, qs}/ (60 run folders each)
+  trace_files/{kripke, lammps, nekbone, qs}/   (60 run folders each)
+```
 
 Together, both `trace_files/` directories contain all 480 runs across all 8 applications.
 
